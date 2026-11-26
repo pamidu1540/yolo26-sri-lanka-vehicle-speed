@@ -1,0 +1,28 @@
+{
+  "source_video": "work\\pexels-colombo-traffic-18993618.mp4",
+  "source_page": "https://www.pexels.com/video/colombo-sri-lanka-drone-view-18993618/",
+  "source_creator": "Oshada Geeth (OGEE)",
+  "source_license": "Pexels free photo and video license",
+  "model": "C:\\Users\\User\\Documents\\Codex\\2026-11-24\\referenced-chatgpt-conversation-this-is-an\\outputs\\YOLO26s_UVH26_full.onnx",
+  "provider": "DmlExecutionProvider",
+  "device_id": 1,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "video_seconds": 9.96,
+  "video_fps": 50.0,
+  "sampled_frames": 100,
+  "sampled_fps": 10.0,
+  "mean_inference_pipeline_fps": 11.73,
+  "confidence_threshold": 0.25,
+  "detections_across_sampled_frames": {
+    "car": 163,
+    "motorcycle": 91,
+    "van": 16
+  },
+  "max_visible_detections_in_a_sampled_frame": {
+    "car": 3,
+    "motorcycle": 4,
+    "van": 1
+  },
+  "count_semantics": "Per-frame visible detections only; boxes are held between samples. No object tracking or unique vehicle totals.",
+  "output_video": "C:\\Users\\User\\Documents\\Codex\\2026-11-24\\referenced-chatgpt-conversation-this-is-an\\outputs\\YOLO26_Colombo_Traffic_Dashboard.mp4"
+}

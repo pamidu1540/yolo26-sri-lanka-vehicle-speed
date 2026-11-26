@@ -1,0 +1,7 @@
+ultralytics>=8.4.0,<9
+roboflow>=1.1,<2
+onnx>=1.16,<2
+onnxslim
+onnxruntime>=1.18,<2
+ruff>=0.6,<1
+lap>=0.5.12

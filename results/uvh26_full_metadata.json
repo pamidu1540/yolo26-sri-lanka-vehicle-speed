@@ -1,0 +1,177 @@
+{
+  "dataset": "iisc-aim/UVH-26",
+  "dataset_revision": "59f82c57821e8a54dc40bc1f42e83909dbad0b70",
+  "license": "CC BY 4.0",
+  "annotation_variant": "Majority Voting",
+  "mode": "full",
+  "model": "yolo26s",
+  "gpu": "Tesla T4",
+  "train": {
+    "images": 21344,
+    "boxes": {
+      "motorcycle": 119504,
+      "three_wheeler": 41954,
+      "truck": 24267,
+      "car": 52737,
+      "bus": 8155,
+      "van": 3088
+    },
+    "list": "/kaggle/temp/uvh26_yolo/dataset/train.txt",
+    "skipped_images": [
+      {
+        "image": "163302.png",
+        "reason": "annotation dimensions differ from image",
+        "expected": [
+          1920,
+          1080
+        ],
+        "actual": [
+          1620,
+          1080
+        ]
+      },
+      {
+        "image": "22876.png",
+        "reason": "annotation dimensions differ from image",
+        "expected": [
+          1920,
+          1080
+        ],
+        "actual": [
+          1620,
+          1080
+        ]
+      },
+      {
+        "image": "368738.png",
+        "reason": "annotation dimensions differ from image",
+        "expected": [
+          1920,
+          1080
+        ],
+        "actual": [
+          1620,
+          1080
+        ]
+      },
+      {
+        "image": "671644.png",
+        "reason": "annotation dimensions differ from image",
+        "expected": [
+          1920,
+          1080
+        ],
+        "actual": [
+          1620,
+          1080
+        ]
+      },
+      {
+        "image": "803489.png",
+        "reason": "annotation dimensions differ from image",
+        "expected": [
+          1920,
+          1080
+        ],
+        "actual": [
+          1620,
+          1080
+        ]
+      }
+    ]
+  },
+  "val": {
+    "images": 5296,
+    "boxes": {
+      "three_wheeler": 10466,
+      "motorcycle": 30211,
+      "car": 13199,
+      "van": 778,
+      "truck": 6085,
+      "bus": 2003
+    },
+    "list": "/kaggle/temp/uvh26_yolo/dataset/val.txt",
+    "skipped_images": [
+      {
+        "image": "516034.png",
+        "reason": "annotation dimensions differ from image",
+        "expected": [
+          1920,
+          1080
+        ],
+        "actual": [
+          1620,
+          1080
+        ]
+      }
+    ]
+  },
+  "class_names": [
+    "car",
+    "motorcycle",
+    "bus",
+    "truck",
+    "van",
+    "three_wheeler"
+  ],
+  "evaluation": "publisher Indian validation split; no Sri Lankan benchmark",
+  "metrics": {
+    "metrics/precision(B)": 0.8314732585473625,
+    "metrics/recall(B)": 0.8382073821505595,
+    "metrics/mAP50(B)": 0.8904528098964845,
+    "metrics/mAP50-95(B)": 0.7702920245650174,
+    "fitness": 0.7702920245650174
+  },
+  "class_ap50_95": {
+    "car": 0.8624609592146486,
+    "motorcycle": 0.7439198635774675,
+    "bus": 0.7766633668662815,
+    "truck": 0.7461035442104105,
+    "van": 0.6669813889156835,
+    "three_wheeler": 0.8256230246056122
+  },
+  "validation_speed_ms_per_image": {
+    "preprocess": 0.5312994660196533,
+    "inference": 6.052837171250552,
+    "loss": 0.0014294212563036785,
+    "postprocess": 0.9417527787093322
+  },
+  "pt_onnx_detection_counts": [
+    [
+      22,
+      22
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      11,
+      13
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      56,
+      56
+    ],
+    [
+      10,
+      10
+    ]
+  ],
+  "sha256": {
+    "best.pt": "36ec84f083d8d3375b62fd595e9955ccc4415ecc5a11428af880087453476706",
+    "best.onnx": "6d893945424106fb9a51372f2fcee5ccea17ba334f85d2695008c754a1c7ca23"
+  }
+}
