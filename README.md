@@ -4,6 +4,16 @@ YOLO26s vehicle detection trained on the IISc AIM UVH-26 dataset, with ONNX infe
 
 > **Scope:** The included model was trained and scored on an Indian traffic dataset. It has not been validated for Sri Lankan roads. Sri Lankan footage in the example is a qualitative smoke test, not a speed benchmark.
 
+## Download trained models
+
+The ONNX and PyTorch weights are attached to [Release v1.0.0](https://github.com/pamidu1540/yolo26-sri-lanka-vehicle-speed/releases/tag/v1.0.0). From the repository folder, download them into the paths used by the scripts:
+
+```powershell
+gh release download v1.0.0 --repo pamidu1540/yolo26-sri-lanka-vehicle-speed --pattern "*.onnx" --pattern "*.pt" --dir models
+```
+
+The repository is private, so authenticate with `gh auth login` first. Verify the model hashes against `SHA256SUMS.txt`.
+
 ## Contents
 
 - `models/yolo26s_uvh26.onnx` — 640 × 640 ONNX detector, verified with ONNX Runtime.
