@@ -1,0 +1,29 @@
+name: Upload verified LFS objects
+on:
+  push:
+    branches: [upload/lfs-transfer]
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - name: Restore and verify original binaries
+        shell: bash
+        run: |
+          python scripts/assemble_models.py
+          cat upload-staging/video.part* > examples/Sri_Lanka_Traffic_Count_720p.mp4
+          echo '7ce20d30f82e04a3ac18fe8ebb6a95c9f378d7e5756f28004198d4d9a7770996  examples/Sri_Lanka_Traffic_Count_720p.mp4' | sha256sum -c -
+          sha256sum -c SHA256SUMS.txt
+      - name: Upload full files to Git LFS
+        shell: bash
+        run: |
+          git lfs install --local
+          git lfs track '*.onnx' '*.pt' '*.mp4'
+          git add .gitattributes models/*.onnx models/*.pt
+          git add -f examples/Sri_Lanka_Traffic_Count_720p.mp4
+          git lfs push --object-id origin 6d893945424106fb9a51372f2fcee5ccea17ba334f85d2695008c754a1c7ca23 36ec84f083d8d3375b62fd595e9955ccc4415ecc5a11428af880087453476706 7ce20d30f82e04a3ac18fe8ebb6a95c9f378d7e5756f28004198d4d9a7770996
