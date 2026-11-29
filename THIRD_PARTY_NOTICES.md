@@ -38,3 +38,9 @@ The example PNG is one annotated frame from a nine-second Colombo traffic-circle
 ## Runtime dependencies
 
 Python packages retain their own licenses. See package metadata for ONNX Runtime DirectML, OpenCV, NumPy, and Ultralytics. This project does not grant additional rights to any third-party package.
+
+## Sri Lankan coastal-road cumulative counting video
+
+`examples/Sri_Lanka_Traffic_Count_720p.mp4`, its preview PNG, and metadata derive from Rudi De Ceuster's footage, "Drone View of Traffic on a Road by the Beach, Sri Lanka": https://www.pexels.com/video/drone-view-of-traffic-on-a-road-by-the-beach-sri-lanka-13047294/ . The Pexels license permits free use and modification, including social-media use: https://www.pexels.com/license/ . This is licensed stock footage, not a claim of public-domain ownership. Credit is retained in the edited video and documentation.
+
+Changes: 19-second selection, 720p H.264 export, detection/tracking overlays, a counting gate, direction and class totals, timeline, and dashboard. No unmodified source clip is redistributed. The dataset credits and model license scope above remain applicable; the root MIT license does not relicense the source footage.

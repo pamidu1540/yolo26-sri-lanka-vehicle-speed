@@ -4,15 +4,53 @@ YOLO26s vehicle detection trained on the IISc AIM UVH-26 dataset, with ONNX infe
 
 > **Scope:** The included model was trained and scored on an Indian traffic dataset. It has not been validated for Sri Lankan roads. Sri Lankan footage in the example is a qualitative smoke test, not a speed benchmark.
 
-## Restore trained models
+## Clone with Git LFS
 
-The complete ONNX and PyTorch weights are stored as small binary parts in `models/parts` because large uploads timed out. After cloning, run:
+The complete ONNX model, PyTorch checkpoint, and 720p demo video are stored with **Git Large File Storage (LFS)**. Install Git LFS before cloning:
 
 ```powershell
-python scripts/assemble_models.py
+git lfs install
+git clone https://github.com/pamidu1540/yolo26-sri-lanka-vehicle-speed.git
+cd yolo26-sri-lanka-vehicle-speed
+git lfs pull
+git lfs fsck
 ```
 
-This restores both files in `models/` and verifies their SHA-256 hashes and sizes against `models/manifest.json`. The original hashes are also recorded in `SHA256SUMS.txt`.
+The repository is private; authenticate with your GitHub account when requested. If cloning with LFS downloads disabled, run `git lfs pull` afterward. A tiny text file beginning `version https://git-lfs.github.com/spec/v1` is an LFS pointer: fetch the real binary before inference. Downloading a source ZIP may leave pointers depending on GitHub's archive settings.
+
+The former model parts and assembly helper have been removed from the current branch. Model paths and SHA-256 hashes remain unchanged. Historical commits retain their earlier files; no history rewrite is required.
+
+## Sri Lankan cumulative counting demo
+
+[Watch or download the 19-second video](examples/Sri_Lanka_Traffic_Count_720p.mp4) · [Run metadata and crossing events](examples/sri_lanka_counting_metadata.json)
+
+![Cumulative vehicle counting dashboard](examples/sri_lanka_counting_preview.png)
+
+The annotated H.264 video is **1280 × 720, 30 FPS, 19 seconds**, with 15 Hz detection/tracking on the local RTX 4050 via ONNX Runtime DirectML. It shows track IDs, motion trails, a counting gate, cumulative per-class totals, direction totals, and the number of currently confirmed tracks.
+
+| Estimated gate crossings | Count |
+|---|---:|
+| Car | 3 |
+| Motorcycle | 7 |
+| Van | 2 |
+| Three-wheeler / bus / truck | 0 |
+| **Total** | **12** |
+| Toward camera | 8 |
+| Away from camera | 4 |
+
+Each confirmed track contributes at most once when it crosses the displayed gate. Vehicles that never cross it are not included in the cumulative total. These are automated estimates, not manually validated ground truth: missed detections, class errors, ID changes, occlusion, and drone motion can change the result. The demo does not estimate speed.
+
+Footage: **Rudi De Ceuster**, [Drone View of Traffic on a Road by the Beach, Sri Lanka](https://www.pexels.com/video/drone-view-of-traffic-on-a-road-by-the-beach-sri-lanka-13047294/), under the [Pexels license](https://www.pexels.com/license/). The published video is an edited inference demonstration with credit in the video and notices; the unmodified source is not included.
+
+To reproduce this specific example on Windows, install `requirements-inference.txt` and FFmpeg with libx264, then download the original 1920 × 1080 clip:
+
+```powershell
+New-Item -ItemType Directory -Force data | Out-Null
+curl.exe -L --fail "https://videos.pexels.com/video-files/13047294/13047294-hd_1920_1080_60fps.mp4" -o data/coastal_traffic.mp4
+python scripts/cumulative_count_demo.py --video data/coastal_traffic.mp4 --output runs/coastal_counting.mp4 --device-id 1
+```
+
+Pass `--ffmpeg` if FFmpeg is not on PATH. DirectML adapter numbering varies by computer. The script uses the source-specific crop and gate coordinates; adapt the geometry and validate the tracker for other footage. It uses motion/size association and class voting; the separate speed estimator uses Ultralytics ByteTrack.
 
 ## Contents
 
@@ -21,12 +59,14 @@ This restores both files in `models/` and verifies their SHA-256 hashes and size
 - `notebooks/kaggle_t4_training.ipynb` — full UVH-26 training notebook used to produce the included weights.
 - `notebooks/colab_l4_training.ipynb` — Colab L4 training/export notebook with optional Sri Lankan data sources.
 - `scripts/video_inference.py` — ONNX video inference with DirectML or CPU.
-- `scripts/vehicle_count_dashboard.py` — annotated video with visible per-frame vehicle counts.
+- `scripts/vehicle_count_dashboard.py` — original dashboard with visible per-frame detections.
+- `scripts/cumulative_count_demo.py` — polished 720p tracked gate-crossing demo.
+- `examples/Sri_Lanka_Traffic_Count_720p.mp4` — the annotated 19-second demo, stored with Git LFS.
 - `scripts/speed_estimator.py` — ByteTrack-based speed estimation from a fixed, calibrated camera.
 - `scripts/train_uvh26_colab.py` — standalone UVH-26 training entry point for Colab.
 - `results/uvh26_full_metadata.json` and `results/results.csv` — training provenance and evaluation.
 
-The full training images are not included. The notebook downloads the source dataset when you run it. The Colombo sample video is also not included; the preview image is credited in [Third-party notices](THIRD_PARTY_NOTICES.md).
+The full training images and unmodified stock footage are not included. The notebook downloads the training dataset when run. The edited coastal-road inference video is included; both video examples are credited in [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## Model and evaluation
 
@@ -76,7 +116,7 @@ python scripts/vehicle_count_dashboard.py `
   --output runs\traffic_dashboard.mp4
 ```
 
-The dashboard's class numbers describe visible detections in each sampled frame. It does not identify unique vehicles or accumulate reliable traffic counts; boxes are held between sampled frames for display.
+The original `vehicle_count_dashboard.py` displays per-frame detections and holds boxes between samples. Use the cumulative demo above for tracked gate crossings.
 
 ## Calibrated speed estimation
 
@@ -143,3 +183,5 @@ The repository includes an MIT license for original contributions where they can
 - Vehicle model/training framework: [Ultralytics](https://github.com/ultralytics/ultralytics), YOLO26.
 - Training dataset: [IISc AIM UVH-26](https://huggingface.co/datasets/iisc-aim/UVH-26), CC BY 4.0.
 - Colombo dashboard preview: [Oshada Geeth (OGEE), Pexels](https://www.pexels.com/video/colombo-sri-lanka-drone-view-18993618/), under the [Pexels license](https://www.pexels.com/license/). The source video is not included.
+
+- Coastal-road cumulative demo: Rudi De Ceuster / Pexels, clip 13047294, edited under the Pexels license.

@@ -13,3 +13,5 @@ runs/
 *.mov
 *.mkv
 *.cache
+
+!examples/Sri_Lanka_Traffic_Count_720p.mp4

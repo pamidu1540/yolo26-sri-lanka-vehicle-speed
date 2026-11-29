@@ -1,0 +1,98 @@
+{
+  "source_page": "https://www.pexels.com/video/drone-view-of-traffic-on-a-road-by-the-beach-sri-lanka-13047294/",
+  "creator": "Rudi De Ceuster",
+  "license": "https://www.pexels.com/license/",
+  "duration_s": 19.0,
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 30,
+  "inference_hz": 15,
+  "provider": "DmlExecutionProvider",
+  "count_method": "Confirmed motion tracks crossing a horizontal road gate, counted once per track ID; estimated, not manual ground truth. Moving drone footage can affect track consistency.",
+  "total_crossings": 12,
+  "class_counts": {
+    "car": 3,
+    "van": 2,
+    "motorcycle": 7
+  },
+  "directions": {
+    "AWAY FROM CAMERA": 4,
+    "TOWARD CAMERA": 8
+  },
+  "events": [
+    {
+      "time_s": 2.0,
+      "track_id": 10,
+      "class_id": 0,
+      "direction": "AWAY FROM CAMERA"
+    },
+    {
+      "time_s": 2.0,
+      "track_id": 7,
+      "class_id": 4,
+      "direction": "AWAY FROM CAMERA"
+    },
+    {
+      "time_s": 2.8,
+      "track_id": 4,
+      "class_id": 1,
+      "direction": "TOWARD CAMERA"
+    },
+    {
+      "time_s": 3.933,
+      "track_id": 13,
+      "class_id": 1,
+      "direction": "AWAY FROM CAMERA"
+    },
+    {
+      "time_s": 4.6,
+      "track_id": 6,
+      "class_id": 1,
+      "direction": "TOWARD CAMERA"
+    },
+    {
+      "time_s": 6.333,
+      "track_id": 5,
+      "class_id": 0,
+      "direction": "TOWARD CAMERA"
+    },
+    {
+      "time_s": 7.733,
+      "track_id": 3,
+      "class_id": 1,
+      "direction": "TOWARD CAMERA"
+    },
+    {
+      "time_s": 11.733,
+      "track_id": 22,
+      "class_id": 1,
+      "direction": "AWAY FROM CAMERA"
+    },
+    {
+      "time_s": 12.467,
+      "track_id": 28,
+      "class_id": 1,
+      "direction": "TOWARD CAMERA"
+    },
+    {
+      "time_s": 14.133,
+      "track_id": 27,
+      "class_id": 4,
+      "direction": "TOWARD CAMERA"
+    },
+    {
+      "time_s": 14.2,
+      "track_id": 25,
+      "class_id": 1,
+      "direction": "TOWARD CAMERA"
+    },
+    {
+      "time_s": 14.2,
+      "track_id": 20,
+      "class_id": 0,
+      "direction": "TOWARD CAMERA"
+    }
+  ]
+}
