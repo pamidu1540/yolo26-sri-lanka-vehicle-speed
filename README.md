@@ -6,7 +6,7 @@ YOLO26s vehicle detection trained on the IISc AIM UVH-26 dataset, with ONNX infe
 
 ## Download the ONNX model
 
-The ONNX detector is available as an LFS file at `models/yolo26s_uvh26.onnx`. The [v1.0.0 GitHub Release](https://github.com/pamidu1540/yolo26-sri-lanka-vehicle-speed/releases/tag/v1.0.0) includes the PyTorch checkpoint. To download the ONNX model directly without cloning the full repository, use Git LFS:
+The ONNX detector and PyTorch checkpoint are stored directly in this public repository with Git LFS. To download the ONNX model without cloning the full repository, use Git LFS:
 
 ```powershell
 git lfs install
@@ -16,7 +16,7 @@ git checkout main -- models/yolo26s_uvh26.onnx
 git lfs pull --include="models/yolo26s_uvh26.onnx"
 ```
 
-Model SHA-256: `6d893945424106fb9a51372f2fcee5ccea17ba334f85d2695008c754a1c7ca23`. GitHub Packages has no generic ONNX registry; this model is distributed as a versioned Git LFS artifact.
+Model SHA-256: `6d893945424106fb9a51372f2fcee5ccea17ba334f85d2695008c754a1c7ca23`. The model is distributed as a Git LFS file; no release page is required.
 
 ## Clone with Git LFS
 
