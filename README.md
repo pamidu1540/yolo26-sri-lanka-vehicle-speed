@@ -4,7 +4,21 @@ YOLO26s vehicle detection trained on the IISc AIM UVH-26 dataset, with ONNX infe
 
 > **Scope:** The included model was trained and scored on an Indian traffic dataset. It has not been validated for Sri Lankan roads. Sri Lankan footage in the example is a qualitative smoke test, not a speed benchmark.
 
-## Download the ONNX model`n`nThe ONNX detector is available as a versioned model artifact at [GitHub Release v1.0.0](https://github.com/pamidu1540/yolo26-sri-lanka-vehicle-speed/releases/tag/v1.0.0) and as an LFS file in `models/yolo26s_uvh26.onnx`. Download the release asset with GitHub CLI:`n`n```powershell`ngh release download v1.0.0 --repo pamidu1540/yolo26-sri-lanka-vehicle-speed --pattern "*.onnx"`n````n`nFor automated consumers, pin the source repo to commit `39ca5fc98f47314dfe0f5445d85d70e2536b4137` and use `models/yolo26s_uvh26.onnx`. SHA-256: `6d893945424106fb9a51372f2fcee5ccea17ba334f85d2695008c754a1c7ca23`.`n`nGitHub Packages does not provide a generic model or binary package registry. The model is therefore published as a versioned GitHub Release asset and tracked in Git LFS; this keeps direct downloads and versioning without disguising the ONNX file as an unrelated container package.`n`n## Clone with Git LFS
+## Download the ONNX model
+
+The ONNX detector is available as an LFS file at `models/yolo26s_uvh26.onnx`. The [v1.0.0 GitHub Release](https://github.com/pamidu1540/yolo26-sri-lanka-vehicle-speed/releases/tag/v1.0.0) includes the PyTorch checkpoint. To download the ONNX model directly without cloning the full repository, use Git LFS:
+
+```powershell
+git lfs install
+git clone --filter=blob:none --no-checkout https://github.com/pamidu1540/yolo26-sri-lanka-vehicle-speed.git
+cd yolo26-sri-lanka-vehicle-speed
+git checkout main -- models/yolo26s_uvh26.onnx
+git lfs pull --include="models/yolo26s_uvh26.onnx"
+```
+
+Model SHA-256: `6d893945424106fb9a51372f2fcee5ccea17ba334f85d2695008c754a1c7ca23`. GitHub Packages has no generic ONNX registry; this model is distributed as a versioned Git LFS artifact.
+
+## Clone with Git LFS
 
 The complete ONNX model, PyTorch checkpoint, and 720p demo video are stored with **Git Large File Storage (LFS)**. Install Git LFS before cloning:
 
