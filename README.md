@@ -4,7 +4,7 @@ YOLO26s vehicle detection trained on the IISc AIM UVH-26 dataset, with ONNX infe
 
 > **Scope:** The included model was trained and scored on an Indian traffic dataset. It has not been validated for Sri Lankan roads. Sri Lankan footage in the example is a qualitative smoke test, not a speed benchmark.
 
-## Clone with Git LFS
+## Download the ONNX model`n`nThe ONNX detector is available as a versioned model artifact at [GitHub Release v1.0.0](https://github.com/pamidu1540/yolo26-sri-lanka-vehicle-speed/releases/tag/v1.0.0) and as an LFS file in `models/yolo26s_uvh26.onnx`. Download the release asset with GitHub CLI:`n`n```powershell`ngh release download v1.0.0 --repo pamidu1540/yolo26-sri-lanka-vehicle-speed --pattern "*.onnx"`n````n`nFor automated consumers, pin the source repo to commit `39ca5fc98f47314dfe0f5445d85d70e2536b4137` and use `models/yolo26s_uvh26.onnx`. SHA-256: `6d893945424106fb9a51372f2fcee5ccea17ba334f85d2695008c754a1c7ca23`.`n`nGitHub Packages does not provide a generic model or binary package registry. The model is therefore published as a versioned GitHub Release asset and tracked in Git LFS; this keeps direct downloads and versioning without disguising the ONNX file as an unrelated container package.`n`n## Clone with Git LFS
 
 The complete ONNX model, PyTorch checkpoint, and 720p demo video are stored with **Git Large File Storage (LFS)**. Install Git LFS before cloning:
 
@@ -16,7 +16,7 @@ git lfs pull
 git lfs fsck
 ```
 
-The repository is private; authenticate with your GitHub account when requested. If cloning with LFS downloads disabled, run `git lfs pull` afterward. A tiny text file beginning `version https://git-lfs.github.com/spec/v1` is an LFS pointer: fetch the real binary before inference. Downloading a source ZIP may leave pointers depending on GitHub's archive settings.
+This repository is public. If cloning with LFS downloads disabled, run `git lfs pull` afterward. A tiny text file beginning `version https://git-lfs.github.com/spec/v1` is an LFS pointer: fetch the real binary before inference. Downloading a source ZIP may leave pointers depending on GitHub's archive settings.
 
 The former model parts and assembly helper have been removed from the current branch. Model paths and SHA-256 hashes remain unchanged. Historical commits retain their earlier files; no history rewrite is required.
 
